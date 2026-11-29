@@ -9,7 +9,6 @@ The goal of this project is to create a very straightforward and simple parser.
 
 That's why I am taking such inspiration from Lisp (its syntax basically looks like an AST).
 
-
 ## Features
 - [ ] Add parser
   - [ ] Value stack
@@ -26,3 +25,6 @@ That's why I am taking such inspiration from Lisp (its syntax basically looks li
 
 ## Future Goals
 If I deem this project to be worthwhile, I can certainly see myself implementing a little standard library for it. It should still be focused on maths however, and (though turing complete) not strive to be a general purpose programming language. 
+
+## Disclaimer
+A lot of the low level stack-based architecture is based on the Book [Crafting Interpreters](https://craftinginterpreters.com/), which I've reread while building this project. 

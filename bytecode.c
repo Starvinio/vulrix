@@ -1,14 +1,13 @@
 #include "bytecode.h"
 
-// initialize directly with starting capacity
-static void init_block(Block *b) {
-	b->length = 0; 
-	b->capacity = BLOCK_START_CAPACITY;
-    b->data = malloc(sizeof(uint8_t) * BLOCK_START_CAPACITY);
+// initialize with zero.
+void chunk_init(Chunk *c) {
+	c->length = 0; 
+	c->capacity = 0;
+    c->data = NULL;
     return;
 }
 
-/* Function used for nearly all memory management of the buffers */
 void* reallocate(void *pointer, size_t old_size, size_t new_size) {
     if (new_size == 0) {
         free(pointer);
@@ -20,14 +19,19 @@ void* reallocate(void *pointer, size_t old_size, size_t new_size) {
     return result;
 }
 
-static void append(Block *b, uint8_t byte) {
-    if (b->length + 1 > b->capacity) {
-        size_t old_capacity = b->capacity;
-        b->capacity = GROW_CAPACITY(b->capacity);
+void chunk_write(Chunk *c, uint8_t byte) {
+    if (c->length + 1 > c->capacity) {
+        size_t old_capacity = c->capacity;
+        c->capacity = GROW_CAPACITY(c->capacity);
 
-        b->data = GROW_ARRAY(uint8_t, b->data, old_capacity, b->capacity);
+        c->data = GROW_ARRAY(uint8_t, c->data, old_capacity, c->capacity);
     }
 
-    b->data[b->length++] = byte;
+    c->data[c->length++] = byte;
     return;
+}
+
+void chunk_free(Chunk *c) {
+    FREE_ARRAY(uint8_t, c->data, c->capacity);
+    chunk_init(c);
 }

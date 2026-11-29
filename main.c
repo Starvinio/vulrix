@@ -5,6 +5,7 @@
 
 #include "builtin.h"
 #include "bytecode.h"
+#include "debug.h"
 
 #define INPUT "^ 0.33333333333 10 "
 
@@ -108,12 +109,21 @@ int eval_input(const char *input) {
 }
 
 int main(void) {
+    Chunk c = {0};
+    chunk_init(&c);
+    chunk_write(&c, OP_OPEN);
+    chunk_write(&c, OP_CLOSE);
+
+    debug_chunk(&c, "Test Chunk");
+    chunk_free(&c);
+    /**
     const char* input = INPUT;
 
     if (eval_input(input) != 0) {
         fprintf(stderr, "Unknown Syntax Error");
         exit(-1);
     }
+    **/
     return 0;
 }
 

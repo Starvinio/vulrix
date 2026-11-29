@@ -10,21 +10,38 @@
   ((capacity) < 8 ? 8 : (capacity) * 2)
 
 #define GROW_ARRAY(type, pointer, old_count, new_count) \
-  (type*)reallocate(pointer, (sizeof(type) * old_count), \
-             (sizeof(type) * new_count))
+  (type*)reallocate((pointer), (sizeof(type) * (old_count)),    \
+                    (sizeof(type) * (new_count)))
+
+#define FREE_ARRAY(type, pointer, old_count) \
+  (type*)reallocate((pointer), (sizeof(type) * (old_count)), 0) 
 
 typedef enum {
-    OPEN,
-  	CLOSE,
-  	NUM,
+    OP_OPEN,
+  	OP_CLOSE,
+  	OP_NUM,
 } OpCode;
 
 typedef struct {
     size_t length;
   	size_t capacity;
   	uint8_t *data;
-} Block;
+} Chunk;
 
+/* Used for all dynamic memory management
+ *
+ * Handles following cases:
+ * old_size = 0 && new_size != 0: Act like malloc()
+ * old_size != 0 && new_size = 0: Act like free()
+ * old_size != 0 && new_size != 0: Act like realloc()
+ */
 void* reallocate(void *pointer, size_t old_size, size_t new_size);
 
+void chunk_init(Chunk *c);
+
+void chunk_write(Chunk *c, uint8_t byte);
+
+void chunk_free(Chunk *c);
+
 #endif
+
