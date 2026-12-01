@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "value.h"
+
 #define BLOCK_START_CAPACITY 256
 
 #define GROW_CAPACITY(capacity) \
@@ -26,6 +28,7 @@ typedef struct {
     size_t length;
   	size_t capacity;
   	uint8_t *data;
+	ValueArray constants;
 } Chunk;
 
 /* Used for all dynamic memory management
@@ -42,6 +45,8 @@ void chunk_init(Chunk *c);
 void chunk_write(Chunk *c, uint8_t byte);
 
 void chunk_free(Chunk *c);
+
+size_t chunk_add_constant(Chunk *chunk, Value value);
 
 #endif
 

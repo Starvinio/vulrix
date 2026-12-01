@@ -1,11 +1,11 @@
 #include "bytecode.h"
 
 // initialize with zero.
-void chunk_init(Chunk *c) {
-	c->length = 0; 
-	c->capacity = 0;
-    c->data = NULL;
-    return;
+void chunk_init(Chunk *chunk) {
+	chunk->length = 0; 
+	chunk->capacity = 0;
+    chunk->data = NULL;
+	value_array_init(&chunk->constants);
 }
 
 void* reallocate(void *pointer, size_t old_size, size_t new_size) {
@@ -19,19 +19,24 @@ void* reallocate(void *pointer, size_t old_size, size_t new_size) {
     return result;
 }
 
-void chunk_write(Chunk *c, uint8_t byte) {
-    if (c->length + 1 > c->capacity) {
-        size_t old_capacity = c->capacity;
-        c->capacity = GROW_CAPACITY(c->capacity);
+void chunk_write(Chunk *chunk, uint8_t byte) {
+    if (chunk->length + 1 > chunk->capacity) {
+        size_t old_capacity = chunk->capacity;
+        chunk->capacity = GROW_CAPACITY(chunk->capacity);
 
-        c->data = GROW_ARRAY(uint8_t, c->data, old_capacity, c->capacity);
+        chunk->data = GROW_ARRAY(uint8_t, chunk->data, old_capacity, chunk->capacity);
     }
 
-    c->data[c->length++] = byte;
+    chunk->data[chunk->length++] = byte;
     return;
 }
 
-void chunk_free(Chunk *c) {
-    FREE_ARRAY(uint8_t, c->data, c->capacity);
-    chunk_init(c);
+void chunk_free(Chunk *chunk) {
+    FREE_ARRAY(uint8_t, chunk->data, chunk->capacity);
+    chunk_init(chunk);
+}
+
+size_t chunk_add_constant(Chunk *chunk, Value value) {
+	value_array_write(&chunk->constants, value);
+	return chunk->constants.length - 1;
 }
