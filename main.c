@@ -109,13 +109,17 @@ int eval_input(const char *input) {
 }
 
 int main(void) {
-    Chunk c = {0};
-    chunk_init(&c);
-    chunk_write(&c, OP_OPEN);
-    chunk_write(&c, OP_CLOSE);
+    Chunk chunk = {0};
+    chunk_init(&chunk);
+    chunk_write(&chunk, OP_OPEN);
+    chunk_write(&chunk, OP_CLOSE);
 
-    debug_chunk(&c, "Test Chunk");
-    chunk_free(&c);
+	size_t constant = chunk_add_constant(&chunk, 999.999);
+    chunk_write(&chunk, OP_CONST);
+    chunk_write(&chunk, constant);
+
+    debug_chunk(&chunk, "Test Chunk");
+    chunk_free(&chunk);
     /**
     const char* input = INPUT;
 

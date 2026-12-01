@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 typedef double Value;
 
@@ -13,10 +14,14 @@ typedef struct {
 } ValueArray;
 
 
+#include "bytecode.h"
+
 void value_array_init(ValueArray *array);
 
 void value_array_write(ValueArray *array, Value value);
 
 void value_array_free(ValueArray *array);
+
+void print_value(Value Value);
 
 #endif

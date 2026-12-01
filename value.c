@@ -1,5 +1,4 @@
 #include "value.h"
-#include "bytecode.h"
 
 void value_array_init(ValueArray *array) {
 	array->length = 0;
@@ -24,7 +23,6 @@ void value_array_free(ValueArray *array) {
     value_array_init(array);
 }
 
-size_t value_array_add(ValueArray *array, Value value) {
-	value_array_write(array, value);
-	return (array->length)-1;
+void print_value(Value value) {
+	printf("%g", value);
 }

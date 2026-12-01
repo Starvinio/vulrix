@@ -21,7 +21,7 @@
 typedef enum {
     OP_OPEN,
   	OP_CLOSE,
-  	OP_NUM,
+  	OP_CONST,
 } OpCode;
 
 typedef struct {
