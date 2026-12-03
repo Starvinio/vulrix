@@ -9,4 +9,6 @@
 
 void debug_chunk(Chunk *c, const char *name);
 
+void debug_line_array(Chunk *c);
+
 #endif

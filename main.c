@@ -111,7 +111,6 @@ int eval_input(const char *input) {
 int main(void) {
     Chunk chunk;
     chunk_init(&chunk);
-	printf("chunk initialized\n");
     chunk_write(&chunk, OP_OPEN, 1); 
     chunk_write(&chunk, OP_CLOSE, 1);
 
@@ -119,6 +118,7 @@ int main(void) {
     chunk_write(&chunk, OP_CONST, 2);
     chunk_write(&chunk, constant, 2);
 
+    debug_line_array(&chunk);
     debug_chunk(&chunk, "Test Chunk");
     chunk_free(&chunk);
     /**

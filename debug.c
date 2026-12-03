@@ -13,8 +13,16 @@ static size_t const_instruction(const char *name, Chunk *chunk, size_t ptr) {
     return ptr + 2;
 }
 
+void debug_line_array(Chunk *c) {
+    for (size_t i = 0; i < c->lines.length; i++) {
+        printf("[%d:%d]", c->lines.lines[i], c->lines.occurences[i]);
+    }
+    printf("\n");
+}
+
 static size_t debug_instruction(Chunk *c, size_t ptr) {
-    printf("%04zu ", ptr);
+    uint32_t line_number = chunk_get_line_number(c, ptr);
+    printf("%04zu:%d ", ptr, line_number);
 
     uint8_t instruction = c->data[ptr];
     switch (instruction) {

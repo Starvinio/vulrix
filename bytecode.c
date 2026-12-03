@@ -80,3 +80,14 @@ size_t chunk_add_constant(Chunk *chunk, Value value) {
 	value_array_write(&chunk->constants, value);
 	return chunk->constants.length - 1;
 }
+
+uint32_t chunk_get_line_number(Chunk *chunk, size_t instr_ptr) {
+    size_t line_ptr = 0;
+    size_t sum_occurences = chunk->lines.occurences[line_ptr] - 1;
+
+    while (sum_occurences < instr_ptr) {
+        sum_occurences += chunk->lines.occurences[++line_ptr];
+    }
+
+    return chunk->lines.lines[line_ptr];
+}

@@ -57,5 +57,7 @@ void chunk_free(Chunk *c);
 
 size_t chunk_add_constant(Chunk *chunk, Value value);
 
+uint32_t chunk_get_line_number(Chunk *chunk, size_t instr_ptr);
+
 #endif
 
