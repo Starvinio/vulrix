@@ -3,9 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "builtin.h"
 #include "bytecode.h"
 #include "debug.h"
+#include "builtin.h"
 
 #define INPUT "^ 0.33333333333 10 "
 
@@ -109,14 +109,15 @@ int eval_input(const char *input) {
 }
 
 int main(void) {
-    Chunk chunk = {0};
+    Chunk chunk;
     chunk_init(&chunk);
-    chunk_write(&chunk, OP_OPEN);
-    chunk_write(&chunk, OP_CLOSE);
+	printf("chunk initialized\n");
+    chunk_write(&chunk, OP_OPEN, 1); 
+    chunk_write(&chunk, OP_CLOSE, 1);
 
 	size_t constant = chunk_add_constant(&chunk, 999.999);
-    chunk_write(&chunk, OP_CONST);
-    chunk_write(&chunk, constant);
+    chunk_write(&chunk, OP_CONST, 2);
+    chunk_write(&chunk, constant, 2);
 
     debug_chunk(&chunk, "Test Chunk");
     chunk_free(&chunk);

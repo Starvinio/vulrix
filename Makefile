@@ -1,17 +1,17 @@
 CC = gcc
-CLFLAGS = -Wall -Wextra -Iinclude
+CFLAGS = -Wall -Wextra -Iinclude
 MKDIR = mkdir -p build
 
 
 build/vulrix: build/main.o build/builtin.o build/bytecode.o build/debug.o build/value.o
 	$(MKDIR)
-	$(CC) -o $@ $^ 
+	$(CC) $(CFLAGS) -o $@ $^ 
 
-build/main.o: main.c 
+build/main.o: main.c bytecode.h debug.h builtin.h
 	$(MKDIR)
 	$(CC) $(CFLAGS) -o $@ -c $<
 
-build/debug.o: debug.c debug.h bytecode.h
+build/debug.o: debug.c debug.h bytecode.h value.h
 	$(MKDIR)
 	$(CC) $(CFLAGS) -o $@ -c $<
 

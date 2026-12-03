@@ -27,8 +27,17 @@ typedef enum {
 typedef struct {
     size_t length;
   	size_t capacity;
+  	uint32_t *lines;
+  	uint32_t *occurences;
+} LineArray;
+
+
+typedef struct {
+    size_t length;
+  	size_t capacity;
   	uint8_t *data;
 	ValueArray constants;
+	LineArray lines;
 } Chunk;
 
 /* Used for all dynamic memory management
@@ -42,7 +51,7 @@ void* reallocate(void *pointer, size_t old_size, size_t new_size);
 
 void chunk_init(Chunk *c);
 
-void chunk_write(Chunk *c, uint8_t byte);
+void chunk_write(Chunk *chunk, uint8_t byte, uint32_t line_number);
 
 void chunk_free(Chunk *c);
 
